@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - SonicScribe</title>
+<link rel="stylesheet" href="about.css">
+
+<style>
+    :root {
+  --bg-main: #f1f5f9;
+  --bg-elevated: #e2e8f0;
+  --surface-main: #ffffff;
+  --surface-hover: #f8fafc;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --olive-primary: #2563eb;
+  --olive-strong: #1d4ed8;
+  --olive-soft: #60a5fa;
+  --border-light: #cbd5e1;
+  --glow-soft: 0 8px 24px rgba(37, 99, 235, 0.15);
+  --glow-medium: 0 14px 34px rgba(37, 99, 235, 0.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+  background: radial-gradient(circle at 20% 0%, #eef3ff 0%, #e5e9f4 45%, #e2e6f2 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  color: var(--text-main);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 82% 14%, rgba(147, 197, 253, 0.24), transparent 35%),
+    radial-gradient(circle at 10% 78%, rgba(59, 130, 246, 0.12), transparent 34%);
+  z-index: -1;
+}
+
+.about-panel {
+  max-width: 1000px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #b9c9eb;
+  border-radius: 20px;
+  box-shadow: var(--glow-medium);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(95deg, #1f4298 0%, #5f83dd 35%, #b6c8f0 100%);
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5f8ff;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.nav a {
+  color: #edf3ff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.12), rgba(147, 197, 253, 0.2));
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #334155;
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Main Content */
+.main-content {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.main-content h2 {
+  font-size: 32px;
+  color: #1e3a8a;
+  margin-bottom: 30px;
+}
+
+.main-content p {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #d1dcf4;
+  border-radius: 16px;
+  padding: 30px 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: var(--glow-soft);
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--glow-medium);
+}
+
+.feature-card h3 {
+  font-size: 18px;
+  color: #1e3a8a;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="about-panel">
+
+    <div class="header">
+        <div class="logo">SonicScribe</div>
+        <nav class="nav">
+            <a href="about.html">About</a>
+            <a href="home.html">Home</a>
+        </nav>
+    </div>
+
+    <div class="hero">
+        <h1>About SonicScribe</h1>
+        <p>
+            SonicScribe is a voice-controlled smart note web app that uses advanced AI 
+            to convert your speech into editable text instantly.
+        </p>
+    </div>
+
+    <div class="main-content">
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to make note-taking effortless and efficient by providing 
+            fast, accurate, and secure transcription for professionals, students, 
+            and creators.
+        </p>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>Voice to Text</h3>
+                <p>Advanced speech recognition ensures precise transcriptions.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Editable Notes</h3>
+                <p>Organize and edit your transcriptions into clean structured notes.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Private & Secure</h3>
+                <p>Your recordings and notes are encrypted and securely stored.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

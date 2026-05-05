@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal Templates</title>
+
+<link rel="stylesheet" href="journal.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+<style>
+    /* ==============================
+   PAGE
+============================== */
+
+:root {
+  --bg-main: #f1f5f9;
+  --bg-elevated: #e2e8f0;
+  --surface-main: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --olive-primary: #2563eb;
+  --olive-strong: #1d4ed8;
+  --border-light: #cbd5e1;
+  --glow-soft: 0 4px 20px rgba(37, 99, 235, 0.15);
+  --glow-medium: 0 8px 24px rgba(37, 99, 235, 0.25);
+}
+
+body {
+  margin: 0;
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+  background: radial-gradient(circle at 20% 0%, #eef3ff 0%, #e5e9f4 45%, #e2e6f2 100%);
+  color: var(--text-main);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 82% 14%, rgba(147, 197, 253, 0.24), transparent 35%),
+    radial-gradient(circle at 10% 78%, rgba(59, 130, 246, 0.12), transparent 34%);
+  z-index: -1;
+}
+
+.journal-container {
+  max-width: 1200px;
+  margin: 120px auto;
+  padding: 20px;
+}
+
+.journal-title {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 70px;
+  color: var(--olive-strong);
+}
+
+/* ==============================
+   TEMPLATE GRID
+============================== */
+
+.template-grid {
+  display: flex;
+  justify-content: center;
+  gap: 90px;
+  flex-wrap: wrap;
+}
+
+/* ==============================
+   TEMPLATE CARD
+============================== */
+
+.template-card {
+  width: 330px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.template-card:hover {
+  transform: translateY(-8px);
+}
+
+/* SINGLE CONNECTED CARD */
+.card-inner {
+  border: 1px solid #b9c9eb;
+  border-radius: 35px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--glow-soft);
+}
+
+/* TOP ANIMATION AREA */
+.lottie-box {
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid var(--border-light);
+  background: #eff6ff;
+}
+
+/* Bigger animation */
+.lottie {
+  width: 200px;
+  height: 200px;
+}
+
+/* BOTTOM TITLE STRIP */
+.template-title {
+  padding: 25px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+}
+
+/* ==============================
+   TOP LEFT BACK BUTTON
+============================== */
+
+.top-back-btn {
+  position: fixed;
+  top: 30px;
+  left: 40px;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 2px solid var(--olive-primary);
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--olive-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--glow-soft);
+}
+
+.top-back-btn:hover {
+  background: var(--olive-primary);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: var(--glow-medium);
+}
+
+.top-back-btn:active {
+  transform: scale(0.95);
+}
+
+
+.lottie-bottom {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Fill full width properly */
+.lottie-bottom lottie-player {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scale(1.4); /* increase scale if needed */
+  transform-origin: bottom center;
+
+  min-width: 100vw;
+  min-height: 100%;
+  height: auto;
+}
+</style>
+</head>
+<body>
+
+<div class="journal-container">
+    <button class="top-back-btn" onclick="goHome()">← Go back</button>
+
+    <h1 class="journal-title">Journal Templates</h1>
+
+    <div class="template-grid">
+
+        <!-- Weekly -->
+        <div class="template-card" data-template="weekly">
+            <div class="card-inner">
+                <div class="lottie-box">
+                    <div id="weeklyAnim" class="lottie"></div>
+                </div>
+                <div class="template-title">Weekly To-Do</div>
+            </div>
+        </div>
+
+        <!-- Goals -->
+        <div class="template-card" data-template="goals">
+            <div class="card-inner">
+                <div class="lottie-box">
+                    <div id="goalsAnim" class="lottie"></div>
+                </div>
+                <div class="template-title">Big Goals</div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="template-card" data-template="notes">
+            <div class="card-inner">
+                <div class="lottie-box">
+                    <div id="notesAnim" class="lottie"></div>
+                </div>
+                <div class="template-title">Notes Page</div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<div class="lottie-bottom">
+  <lottie-player
+    src="assets/Looping.json"
+    background="transparent"
+    speed="1"
+    loop
+    autoplay>
+  </lottie-player>
+</div>
+
+<script src="journal.js"></script>
+<script>
+    /* ==============================
+   TEMPLATE CLICK
+============================== */
+
+document.querySelectorAll(".template-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const template = card.dataset.template;
+    window.location.href = `journal-editor.html?template=${template}`;
+  });
+});
+
+
+/* ==============================
+   LOAD SAVED JOURNALS
+============================== */
+
+const savedContainer = document.getElementById("savedJournals");
+
+if (savedContainer) {
+  const pages = JSON.parse(localStorage.getItem("journalPages")) || [];
+
+  pages.forEach(page => {
+
+    const div = document.createElement("div");
+    div.className = "template-card";
+
+    div.innerHTML = `
+      <div class="card-inner">
+        <div class="template-title">
+          ${page.topic}
+        </div>
+      </div>
+    `;
+
+    div.addEventListener("click", () => {
+      window.location.href =
+        `journal-editor.html?template=${page.template}&id=${page.id}`;
+    });
+
+    savedContainer.appendChild(div);
+  });
+}
+
+
+/* ==============================
+   LOTTIE ANIMATIONS
+============================== */
+
+function loadLottie(id, path) {
+  const container = document.getElementById(id);
+  if (!container) return;
+
+  lottie.loadAnimation({
+    container: container,
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: path
+  });
+}
+
+loadLottie('weeklyAnim', 'assets/planner.json');
+loadLottie('goalsAnim', 'assets/goals.json');
+loadLottie('notesAnim', 'assets/notes.json');
+
+function goHome() {
+  window.location.href = "index.html";
+}
+
+/* ==============================
+   BACK LOTTIE
+============================== */
+
+const backContainer = document.getElementById("backAnim");
+
+if (backContainer) {
+  const backAnimation = lottie.loadAnimation({
+    container: backContainer,
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "assets/Back.json"
+  });
+
+  backContainer.addEventListener("click", () => {
+    document.body.style.opacity = "0";
+    document.body.style.transition = "opacity 0.3s ease";
+
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 300);
+  });
+}
+</script>
+</body>
+</html>
